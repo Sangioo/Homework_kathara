@@ -5,6 +5,7 @@
 ip route add default via 174.89.149.254
 
 iptables -t nat -A POSTROUTING -o eth1 -j MASQUERADE
+iptables -t nat -A POSTROUTING -o tun0 -j MASQUERADE
 
 iptables -t filter -A FORWARD -s 192.168.1.0/24 -i eth0 -j ACCEPT
 iptables -t filter -A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT

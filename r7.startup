@@ -2,5 +2,4 @@
 /etc/init.d/quagga restart
 
 iptables -t filter -A FORWARD -s 174.89.148.0/22 -o eth0 -j DROP
-iptables -t filter -A INPUT -i eth0 -s 100.0.1.0/24 -p tcp --dport 8080 -j ACCEPT
-iptables -t filter -A INPUT -p tcp --dport 8080 -j DROP
+iptables -t filter -A INPUT ! -s 100.0.1.0/24 -p tcp --dport 8080 -j DROP
