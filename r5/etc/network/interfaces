@@ -15,5 +15,5 @@ iface eth2 inet static
 
 auto eth3
 iface eth3 inet static
-        address 174.89.149.2
+        address 174.89.149.254
         netmask 255.255.255.0
