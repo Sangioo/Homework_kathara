@@ -3,6 +3,7 @@
 
 iptables -t nat -A POSTROUTING -o eth1 -j MASQUERADE
 
+iptables -t filter -P FORWARD DROP
 iptables -t filter -A FORWARD -s 10.50.0.0/16 -i eth0 -j ACCEPT
 iptables -t filter -A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT
-iptables -t filter -P FORWARD DROP
+iptables -t filter -A FORWARD -i eth1 -p udp --dport 1194 -j ACCEPT
