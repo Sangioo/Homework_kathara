@@ -2,6 +2,7 @@
 /etc/init.d/quagga restart
 
 iptables -t nat -A POSTROUTING -o eth1 -j MASQUERADE
+iptables -t nat -A PREROUTING -i eth1 -p udp --dport 1194 -j DNAT --to-destination 10.50.0.100:1194
 
 iptables -t filter -P FORWARD DROP
 iptables -t filter -A FORWARD -s 10.50.0.0/16 -i eth0 -j ACCEPT
