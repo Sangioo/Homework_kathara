@@ -2,6 +2,8 @@
 /etc/init.d/isc-dhcp-server start
 /etc/init.d/quagga restart
 
+ip route add default via 174.89.149.254
+
 iptables -t nat -A POSTROUTING -o eth1 -j MASQUERADE
 
 iptables -t filter -A FORWARD -s 192.168.1.0/24 -i eth0 -j ACCEPT
@@ -11,3 +13,5 @@ iptables -t filter -P FORWARD DROP
 mkdir -p /dev/net
 mknod /dev/net/tun c 10 200
 chmod 600 /dev/net/tun
+
+openvpn --config /root/vpn_client_3.conf --daemon

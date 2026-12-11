@@ -71,7 +71,7 @@ x509_extensions		= easyrsa_ca	# The extentions to add to the self signed cert
 [ cn_only ]
 commonName		= Common Name (eg: your user, host, or server name)
 commonName_max		= 64
-commonName_default	= vpn_client_3
+commonName_default	= vpn_server
 
 # Easy-RSA DN for org support:
 [ org ]
@@ -94,7 +94,7 @@ organizationalUnitName_default	= My Organizational Unit
 
 commonName			= Common Name (eg: your user, host, or server name)
 commonName_max			= 64
-commonName_default		= vpn_client_3
+commonName_default		= vpn_server
 
 emailAddress			= Email Address
 emailAddress_default		= me@example.net

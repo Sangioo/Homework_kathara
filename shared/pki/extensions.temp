@@ -5,11 +5,12 @@
 # demonstrated in the following example:
 
 #crlDistributionPoints = URI:http://example.net/pki/my_ca.crl
-# X509 extensions for a client
+# X509 extensions for a server
 
 basicConstraints = CA:FALSE
 subjectKeyIdentifier = hash
 authorityKeyIdentifier = keyid,issuer:always
-extendedKeyUsage = clientAuth
-keyUsage = digitalSignature
+extendedKeyUsage = serverAuth
+keyUsage = digitalSignature,keyEncipherment
 
+subjectAltName = DNS:vpn_server
