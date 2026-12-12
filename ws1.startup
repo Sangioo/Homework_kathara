@@ -1,1 +1,2 @@
 /etc/init.d/networking restart
+cp -r /shared/.ssh /root/
