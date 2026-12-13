@@ -1,3 +1,5 @@
 /etc/init.d/networking restart
 cp -r /shared/.ssh /root/
 
+chmod 700 /root/.ssh
+chmod 600 /root/.ssh/id_rsa

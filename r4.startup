@@ -1,6 +1,5 @@
 /etc/init.d/networking restart
 /etc/init.d/isc-dhcp-server start
-/etc/init.d/quagga restart
 
 ip route add default via 174.89.149.254
 

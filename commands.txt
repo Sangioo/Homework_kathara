@@ -1,6 +1,9 @@
 # Command to paste in ws2 to start ssh port forwarding
 ssh -NL 9000:100.0.1.1:8080 ubuntu@100.0.1.2
 
+# Command to send netcat message to r7
+echo hello | nc localhost 9000
+
 # Commands to paste in r7 to complete point 14
 ip link set eth1 down
 tcpdump -i eth2 -w /shared/capture_2.pcap
