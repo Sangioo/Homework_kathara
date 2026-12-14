@@ -2,8 +2,6 @@
 /etc/init.d/isc-dhcp-server start
 
 ip route add default via 174.89.149.254
-ip rule add from 174.89.149.1 table 100
-ip route add default via 174.89.149.254 dev eth1 table 100
 
 iptables -t nat -A POSTROUTING -o eth1 -j MASQUERADE
 iptables -t nat -A POSTROUTING -o tun0 -j MASQUERADE
